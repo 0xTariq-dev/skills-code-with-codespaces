@@ -1,9 +1,6 @@
 #!/bin/bash
-set -euo pipefail
+set -e
 sudo apt-get update
-sudo apt-get install -y sl
-line='export PATH="$PATH:/usr/games"'
-for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
-  touch "$rc"
-  grep -Fxq "$line" "$rc" || printf "%s\n" "$line" >> "$rc"
-done
+sudo apt-get install sl -y
+echo "export PATH=\$PATH:/usr/games" >> ~/.bashrc
+echo "export PATH=\$PATH:/usr/games" >> ~/.zshrc
